@@ -35,6 +35,9 @@ def main() -> None:
 		print(f"Warning: Found {validation_results['non_positive_rotational_speed']} records with non-positive rotational speed.")
 	df = clean_data(df)
 	df = engineer_features(df)
+	processed_path = Path(__file__).resolve().parent / "data" / "processed" / "processed_sensor_data.csv"
+	processed_path.parent.mkdir(parents=True, exist_ok=True)
+	df.to_csv(processed_path, index=False)
 	load_data(df)
 
 
