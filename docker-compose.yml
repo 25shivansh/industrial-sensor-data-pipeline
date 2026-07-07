@@ -15,5 +15,15 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  app:
+    build: .
+    container_name: industrial-etl-app
+
+    depends_on:
+      - postgres
+
+    env_file:
+      - .env
+
 volumes:
   postgres_data:
