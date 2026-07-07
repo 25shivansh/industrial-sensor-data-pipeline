@@ -1,0 +1,1 @@
+"""Loading module for writing processed data to the target destination."""
